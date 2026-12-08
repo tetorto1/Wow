@@ -6,7 +6,7 @@ const groups=[
   ['especies','♜','Espécies'],['classes','⚔','Classes'],['talentos','✦','Talentos'],['opcoes','◇','Opções e características'],['antecedentes','☷','Antecedentes e origens'],['equipamentos','⛨','Equipamentos'],['magias','✧','Magias'],['rolar','⚄','Gerador de atributos']
  ]],
  ['Regras e cenário',[
-  ['aventuras','⚑','Aventuras'],['livros','▤','Livros'],['regras','§','Regras e ações'],['condicoes','◉','Condições'],['criaturas','♞','Bestiário'],['campanha','⚑','Aventuras da campanha']
+  ['aventuras','⚑','Aventuras'],['livros','▤','Livro'],['regras','§','Regras e ações'],['condicoes','◉','Condições'],['criaturas','♞','Bestiário'],['campanha','⚑','Aventuras da campanha']
  ]]
 ];
 const names=new Map(groups.flatMap(g=>g[1].map(([key,glyph,name])=>[key,name])));
@@ -55,7 +55,7 @@ function openCatalog(key,button){
  trigger=button;selected=null;detailTab='campos';
  $('catalog-title').textContent=names.get(key);
  innerQuery.value='';
- activeRows=rows.filter(x=>x.categoria===key).sort((a,b)=>collator.compare(a.nome,b.nome));
+ activeRows=rows.filter(x=>x.categoria===key).sort((a,b)=>key==='livros'?a.pagina-b.pagina:collator.compare(a.nome,b.nome));
  filterBox.replaceChildren();filterControls=[];
  for(const [field,label] of filtersFor[key]||[]){
   const values=[...new Set(activeRows.map(row=>row.campos?.[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
@@ -74,6 +74,7 @@ function renderCatalog(restoreScroll){
  $('catalog-count').textContent=visible.length+(visible.length===1?' verbete':' verbetes');
  $('catalog-clear').disabled=!innerQuery.value&&!filterControls.some(([,control])=>control.value);
  if(!visible.includes(selected)){selected=visible[0]??null;detailTab='campos';}
+ $('catalog-count').textContent=selected?.categoria==='livros'?visible.length+(visible.length===1?' seção do guia':' seções do guia'):$('catalog-count').textContent;
  menu.replaceChildren(...visible.map(row=>{
   const li=el('li'), b=el('button',null,'catalog-record');b.type='button';
   b.append(el('span',row.nome),el('span',row.pagina?'p. '+row.pagina:'Mesa','small'));
@@ -89,9 +90,15 @@ function renderEntry(focusTab=false){
  if(!selected){article.append(el('h3','Nenhum verbete encontrado'),el('p','Altere a busca ou limpe os filtros.'));return;}
  const x=selected, heading=el('div',null,'catalog-entry-head');
  heading.append(el('h3',x.nome),el('span',x.pagina?'p. '+x.pagina:'Campanha','small'));article.append(heading);
+ if(x.categoria==='livros'){
+  article.append(el('p','Guia de leitura em português · resumo por capítulo','catalog-book-tag'));
+  const official=el('a','Consultar edição oficial no D&D Beyond','catalog-source-link');
+  official.href='https://www.dndbeyond.com/sources/dnd/wow';official.target='_blank';official.rel='noopener noreferrer';
+  article.append(official);
+ }
  const controls=el('div',null,'catalog-tabs');
  const fields=Object.entries(x.campos||{});
- for(const [tab,label] of [['campos','Características'],['info','Informações']]){
+ for(const [tab,label] of [['campos',x.categoria==='livros'?'Guia de leitura':'Características'],['info','Informações']]){
   if(tab==='campos'&&!fields.length)continue;
   const b=el('button',label,'choice');b.type='button';b.dataset.tab=tab;b.setAttribute('aria-pressed',String(tab===(fields.length?detailTab:'info')));
   b.addEventListener('click',()=>{detailTab=tab;renderEntry(true)});controls.append(b);
@@ -104,7 +111,7 @@ function renderEntry(focusTab=false){
   if(x.resumo)article.append(el('p',x.resumo));
   const ref=el('dl',null,'catalog-facts');
   if(x.original&&x.original!==x.nome)ref.append(el('dt','Nome no livro'),el('dd',x.original));
-  ref.append(el('dt','Fonte'),el('dd',x.pagina?'D&D: World of Warcraft, de Andrey Kuzinskiy':'Diário da campanha'));
+  ref.append(el('dt','Fonte'),el('dd',x.pagina?'D&D: World of Warcraft · Wizards of the Coast':'Diário da campanha'));
   if(x.pagina)ref.append(el('dt','Página impressa'),el('dd',String(x.pagina)));
   article.append(ref);
  }
