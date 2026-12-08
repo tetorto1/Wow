@@ -35,3 +35,4 @@ header .bar{padding-block:.36rem}
 .roster-role{display:flex;align-items:baseline;gap:.85rem;border-bottom:1px solid var(--line);margin:0 0 .62rem;padding:0 0 .43rem}
 .roster-role h2{font-size:clamp(1.65rem,2.7vw,2.05rem);margin:0;color:var(--accent)}.roster .tile h3{font-size:1.42rem;line-height:1.2;margin:.05rem 0}
 .roster-role h2{display:inline-flex;align-items:center;gap:.48rem}.role-icon{display:inline-flex;width:1.63rem;height:1.63rem;flex:0 0 auto}.role-icon svg{width:100%;height:100%}
+.phark-wordmark{width:clamp(12rem,26vw,17.375rem);aspect-ratio:480/122}@media(max-width:650px){.phark-wordmark{width:clamp(11.55rem,63vw,14.75rem)}}
