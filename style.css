@@ -31,3 +31,7 @@
 .phark-wordmark{display:block;width:clamp(12rem,25vw,16.25rem);height:auto;max-width:100%;min-width:0}
 header .bar{padding-block:.36rem}
 @media(max-width:650px){header .bar{row-gap:.28rem;padding-block:.42rem}.phark-wordmark{width:clamp(11.55rem,63vw,14.25rem)}.phark-crest{width:2.6rem}}
+.roster-list{display:grid;gap:1.35rem}
+.roster-role{display:flex;align-items:baseline;gap:.85rem;border-bottom:1px solid var(--line);margin:0 0 .62rem;padding:0 0 .43rem}
+.roster-role h2{font-size:clamp(1.65rem,2.7vw,2.05rem);margin:0;color:var(--accent)}.roster .tile h3{font-size:1.42rem;line-height:1.2;margin:.05rem 0}
+.roster-role h2{display:inline-flex;align-items:center;gap:.48rem}.role-icon{display:inline-flex;width:1.63rem;height:1.63rem;flex:0 0 auto}.role-icon svg{width:100%;height:100%}
