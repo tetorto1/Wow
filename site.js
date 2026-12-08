@@ -4,7 +4,7 @@ function route(){
  const hash=location.hash.slice(1), key=screens.some(x=>x.dataset.screen===hash)?hash:'campanha';
  for(const s of screens)s.hidden=s.dataset.screen!==key;
  document.querySelectorAll('[data-view]').forEach(a=>a.getAttribute('href')==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(hash==='diario')document.getElementById('diario').scrollIntoView();
+ if(hash==='diario'||hash==='azeroth')document.getElementById(hash).scrollIntoView();
  else if(hash)window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();

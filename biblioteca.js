@@ -94,6 +94,9 @@ function renderEntry(){
   const official=el('a','Consultar edição oficial no D&D Beyond','catalog-source-link');
   official.href='https://www.dndbeyond.com/sources/dnd/wow';official.target='_blank';official.rel='noopener noreferrer';
   article.append(official);
+  if(x.pagina===132){
+   const story=el('a','Ler a História de Azeroth no Pharkfraft','catalog-source-link catalog-story-link');story.href='#azeroth';article.append(story);
+  }
  }
  if(x.resumo&&x.categoria==='livros')article.append(el('p',x.resumo));
  const entries=Object.entries(x.campos||{});
