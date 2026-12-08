@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Diário da reconstrução de Lordaeron e das missões na Floresta de Pinhaprata."><title>Pharkfraft | Os Uivos de Presa Negra</title><link rel="icon" href="icone-phark.png" type="image/png"><link rel="stylesheet" href="style.css"><script src="livro-data.js" defer></script><script src="site.js" defer></script><script src="biblioteca.js" defer></script></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Diário da reconstrução de Lordaeron e das missões na Floresta de Pinhaprata."><title>Pharkfraft | Os Uivos de Presa Negra</title><link rel="icon" href="icone-phark.png" type="image/png"><link rel="stylesheet" href="style.css?v=leitor1"><script src="livro-data.js" defer></script><script src="site.js" defer></script><script src="biblioteca.js?v=leitor1" defer></script></head><body>
 <a class="skip" href="#main">Ir ao conteúdo</a>
 <header><div class="bar"><a class="brand" href="#campanha"><span aria-hidden="true">◈</span> Pharkfraft</a><nav aria-label="Menu principal"><a href="#campanha" data-view>Campanha</a><a href="#fichas" data-view>Fichas</a><a href="#livro" data-view>Biblioteca</a></nav></div></header>
 <main id="main">
@@ -17,4 +17,18 @@
 <section id="lib-roller" class="entry" aria-labelledby="lib-roll-title" hidden><div><h2 id="lib-roll-title" tabindex="-1">Gerador de atributos</h2><p>Role 4d6 por atributo e some os três maiores dados.</p></div><div><button id="lib-roll" type="button" class="action">Rolar seis atributos</button><ol id="lib-rolls" aria-live="polite"></ol></div></section>
 </section>
 
-</main><footer>Projeto de fãs, não oficial · World of Warcraft pertence à Blizzard Entertainment.</footer></body></html>
+</main>
+<dialog class="catalog-dialog" id="catalog-reader" aria-labelledby="catalog-title">
+ <div class="catalog-head"><h2 id="catalog-title"></h2><form method="dialog"><button class="choice" value="close">Fechar</button></form></div>
+ <div class="catalog-layout">
+  <section class="catalog-side" aria-label="Busca e lista de verbetes">
+   <label for="catalog-q" class="srtext">Buscar nesta categoria</label>
+   <input id="catalog-q" type="search" placeholder="Buscar nesta categoria…" autocomplete="off">
+   <div class="catalog-filters" id="catalog-filters"></div>
+   <div class="catalog-tools"><p class="small" id="catalog-count" role="status"></p><button type="button" class="choice catalog-reset" id="catalog-clear">Limpar</button></div>
+   <ul id="catalog-list" class="catalog-list" aria-label="Verbetes"></ul>
+  </section>
+  <section class="catalog-detail" id="catalog-detail" aria-label="Verbete selecionado"></section>
+ </div>
+</dialog>
+<footer>Projeto de fãs, não oficial · World of Warcraft pertence à Blizzard Entertainment.</footer></body></html>
