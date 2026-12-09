@@ -1,23 +1,22 @@
-.hero-video{opacity:0;pointer-events:none;transition:opacity .34s ease}
+.hero{background:#111c26;overflow:hidden}
+.hero-poster-v3{position:absolute;inset:0;z-index:-2;display:block;background:radial-gradient(ellipse at 60% 58%,#203747 0%,#111c26 64%);}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;}
+.hero-poster-v3 .hero-art{z-index:auto}
+.hero-video{z-index:-2;opacity:0;pointer-events:none;transition:opacity .3s ease;}
 .hero-video[data-ready="true"]{opacity:1}
-.hero:before{pointer-events:none}
-.hero-motion-switch{position:absolute;z-index:2;right:clamp(1rem,3vw,2rem);bottom:1rem;border:1px solid #bedafa60;background:#11202ae6;min-height:42px;padding:.5rem .75rem;border-radius:.4rem;color:#ecf7fe;cursor:pointer;font:600 .78rem/1.16 system-ui,sans-serif}
-.hero-motion-switch:hover{background:#1b3544}.hero-motion-switch:focus-visible{outline:2px solid #b4e1f5;outline-offset:3px}
-.hero-video[hidden],.hero-motion-switch[hidden]{display:none!important}
-@media(max-width:580px){.hero-motion-switch{bottom:1rem;padding:.38rem .55rem;min-height:36px}}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none!important;transition:none}.hero-motion-switch{display:none!important}}
-/* Make the entire crown and blade visible in short landscape hero frames. */
-.hero{
- background:#101d28 url('trono-estatico-v2.webp') right center/cover no-repeat;
-}
-.hero-art{object-fit:contain;object-position:right center}
-.hero-poster-v2{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#11202b 12%,#11202b00 65%);}
-.hero-poster-v2 .hero-art{z-index:auto;}
-.hero-video{z-index:-2;}
-@media(max-width:580px){
- .hero{background:#101d28;}
+.hero-video[hidden],.hero-snow[hidden]{display:none!important}
+.hero:before{pointer-events:none;background:linear-gradient(90deg,#10181bf7 0%,#10191bdb 24%,#10191b3d 65%,transparent),linear-gradient(0deg,#10171cbd,transparent 33%)}
+.hero h1 .hero-title-line{display:block;width:fit-content;}
+.hero h1 .hero-title-white{color:#fffafa;text-shadow:0 .055em .24em #111c27b0;animation:hero-title-arrive .76s cubic-bezier(.22,.72,.2,1) both;}
+.hero h1 .hero-title-blue{color:#8acce9;background:linear-gradient(105deg,#61b4f1 0%,#96dafa 29%,#d6f8ff 48%,#74c0f4 65%,#3979ce 100%);background-size:210% 100%;background-position:0 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .055em .095em #103452a8);animation:hero-title-arrive .81s .13s cubic-bezier(.22,.72,.2,1) both,hero-title-ice 9s 1s ease-in-out infinite;}
+.hero-snow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;}
+@keyframes hero-title-arrive{0%{opacity:0;transform:translateY(.20em)}100%{opacity:1;transform:translateY(0)}}
+@keyframes hero-title-ice{0%,100%{background-position:0 50%}52%{background-position:100% 50%}}
+@media(max-width:640px){
  .hero-art{object-position:center top;}
- .hero:before{background:linear-gradient(0deg,#101517 2%,#101517d6 42%,#10151700 73%);}
+ .hero:before{background:linear-gradient(0deg,#101517 1%,#101517e5 37%,#10151755 56%,transparent 76%);}
+ .hero h1 .hero-title-blue{background-image:linear-gradient(105deg,#7cc5fa,#defaff 47%,#579ff2);}
 }
+@media(prefers-reduced-motion:reduce){.hero-video,.hero-snow{display:none!important}.hero h1 .hero-title-line{animation:none;transform:none;opacity:1}.hero-video{transition:none}}
 .phark-brand .phark-uploaded-logo{width:clamp(12.25rem,25vw,19rem);height:auto;display:block;max-width:100%;object-fit:contain;}
 @media(max-width:580px){.phark-brand .phark-uploaded-logo{width:min(72vw,15.5rem);}}
