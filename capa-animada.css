@@ -1,0 +1,23 @@
+.hero-video{opacity:0;pointer-events:none;transition:opacity .34s ease}
+.hero-video[data-ready="true"]{opacity:1}
+.hero:before{pointer-events:none}
+.hero-motion-switch{position:absolute;z-index:2;right:clamp(1rem,3vw,2rem);bottom:1rem;border:1px solid #bedafa60;background:#11202ae6;min-height:42px;padding:.5rem .75rem;border-radius:.4rem;color:#ecf7fe;cursor:pointer;font:600 .78rem/1.16 system-ui,sans-serif}
+.hero-motion-switch:hover{background:#1b3544}.hero-motion-switch:focus-visible{outline:2px solid #b4e1f5;outline-offset:3px}
+.hero-video[hidden],.hero-motion-switch[hidden]{display:none!important}
+@media(max-width:580px){.hero-motion-switch{bottom:1rem;padding:.38rem .55rem;min-height:36px}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none!important;transition:none}.hero-motion-switch{display:none!important}}
+/* Make the entire crown and blade visible in short landscape hero frames. */
+.hero{
+ background:#101d28 url('trono-estatico-v2.webp') right center/cover no-repeat;
+}
+.hero-art{object-fit:contain;object-position:right center}
+.hero-poster-v2{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#11202b 12%,#11202b00 65%);}
+.hero-poster-v2 .hero-art{z-index:auto;}
+.hero-video{z-index:-2;}
+@media(max-width:580px){
+ .hero{background:#101d28;}
+ .hero-art{object-position:center top;}
+ .hero:before{background:linear-gradient(0deg,#101517 2%,#101517d6 42%,#10151700 73%);}
+}
+.phark-brand .phark-uploaded-logo{width:clamp(12.25rem,25vw,19rem);height:auto;display:block;max-width:100%;object-fit:contain;}
+@media(max-width:580px){.phark-brand .phark-uploaded-logo{width:min(72vw,15.5rem);}}
