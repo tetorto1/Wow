@@ -20,7 +20,7 @@ const collator=new Intl.Collator('pt-BR');
 for(const [heading,items] of groups){
  const sec=el('section',null,'lib-section'); sec.append(el('h2',heading));
  const holder=el('div',null,'lib-grid');
- for(const [key,glyph,label] of items){const b=el('button',null,'lib-tile');b.type='button';const icon=el('span',glyph,'lib-icon');icon.setAttribute('aria-hidden','true');b.append(icon,el('span',label));b.addEventListener('click',()=>openCatalog(key,b));holder.append(b)}
+ for(const [key,glyph,label] of items){const b=el('button',null,'lib-tile');b.type='button';const icon=el('span',glyph,'lib-icon');icon.setAttribute('aria-hidden','true');b.append(icon,el('span',label));b.addEventListener('click',()=>{if(key==='livros')location.assign('./biblioteca-diagramada/');else openCatalog(key,b)});holder.append(b)}
  sec.append(holder);cat.append(sec);
 }
 function card(x){
