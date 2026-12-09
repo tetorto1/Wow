@@ -7,7 +7,7 @@ let nearby=true, currentSource='', playing=false, raf=0, w=0,h=0, ratio=1,last=0
 const blocked=()=>reduced.matches||Boolean(navigator.connection?.saveData);
 function make(initial=false){
  const depth=Math.random();
- return {x:Math.random()*(w+160)-100,y:initial?Math.random()*h:-10-Math.random()*78,speed:28+depth*111,r:.55+depth*2.12,depth,phase:Math.random()*7,alpha:.23+depth*.38+Math.random()*.10};
+ return {x:Math.random()*(w+160)-100,y:initial?Math.random()*h:-10-Math.random()*78,speed:36+depth*118,r:.62+depth*2.40,depth,phase:Math.random()*7,alpha:.26+depth*.42+Math.random()*.10};
 }
 const sprite=(()=>{
  const c=document.createElement('canvas');c.width=c.height=54;const x=c.getContext('2d');
@@ -18,7 +18,7 @@ function resize(){
  w=b.width;h=b.height;
  ratio=Math.min(1.65,window.devicePixelRatio||1);
  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);context.setTransform(ratio,0,0,ratio,0,0);
- const density=Math.max(64,Math.min(238,Math.round(w*h/3450)));
+ const density=Math.max(116,Math.min(382,Math.round(w*h/2050)));
  flakes=Array.from({length:density},()=>make(true));canvas.dataset.particles=String(flakes.length);
 }
 function tick(now){
